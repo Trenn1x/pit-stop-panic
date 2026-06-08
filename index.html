@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#18191b">
+    <title>Pit Stop Panic</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <p class="eyebrow">Lube league sprint</p>
+          <h1>Pit Stop Panic</h1>
+        </div>
+        <div class="hud-grid" aria-live="polite">
+          <div class="metric">
+            <span class="metric-label">Time</span>
+            <strong id="timeMetric">01:15</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Score</span>
+            <strong id="scoreMetric">0</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Cars</span>
+            <strong id="carsMetric">0</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Streak</span>
+            <strong id="streakMetric">0x</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Rep</span>
+            <strong id="repMetric">100</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Best</span>
+            <strong id="bestMetric">0</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="game-layout">
+        <section class="stage-wrap" aria-label="Garage floor">
+          <canvas id="gameCanvas" width="1200" height="720"></canvas>
+          <div class="overlay is-visible" id="startOverlay">
+            <div class="overlay-panel">
+              <p class="eyebrow">Clock in</p>
+              <h2>Pit Stop Panic</h2>
+              <p class="overlay-copy">Drain, filter, fill, and check each ride before patience runs out.</p>
+              <button class="primary-action" id="startButton">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+                Start shift
+              </button>
+            </div>
+          </div>
+          <div class="overlay" id="endOverlay">
+            <div class="overlay-panel">
+              <p class="eyebrow" id="endEyebrow">Shift complete</p>
+              <h2 id="endTitle">Nice work</h2>
+              <div class="result-grid">
+                <div>
+                  <span>Score</span>
+                  <strong id="finalScore">0</strong>
+                </div>
+                <div>
+                  <span>Cars</span>
+                  <strong id="finalCars">0</strong>
+                </div>
+                <div>
+                  <span>Best streak</span>
+                  <strong id="finalStreak">0</strong>
+                </div>
+                <div>
+                  <span>Badge</span>
+                  <strong id="finalBadge">Rookie</strong>
+                </div>
+              </div>
+              <p class="overlay-copy" id="finalLine">Ready for another run.</p>
+              <button class="primary-action" id="restartButton">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M17.7 6.3A8 8 0 1 0 20 12h-2a6 6 0 1 1-1.8-4.2L13 11h8V3z"></path>
+                </svg>
+                Run it back
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="control-panel" aria-label="Service controls">
+          <div class="run-controls">
+            <button class="icon-button primary" id="playPauseButton" data-tooltip="Start or pause">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path id="playPauseIcon" d="M8 5v14l11-7z"></path>
+              </svg>
+              <span id="playPauseText">Start</span>
+            </button>
+            <div class="duration-tabs" aria-label="Shift length">
+              <button class="duration-tab" data-duration="60">Sprint</button>
+              <button class="duration-tab is-active" data-duration="75">Shift</button>
+              <button class="duration-tab" data-duration="90">Enduro</button>
+            </div>
+          </div>
+
+          <div class="bay-tabs" aria-label="Service bay selection">
+            <button class="bay-tab is-active" data-bay="0">Bay 1</button>
+            <button class="bay-tab" data-bay="1">Bay 2</button>
+            <button class="bay-tab" data-bay="2">Bay 3</button>
+          </div>
+
+          <div class="tool-grid" aria-label="Oil change tools">
+            <button class="tool-button" data-action="drain" data-tooltip="Drain oil">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M12 2c3 4 5.5 7.3 5.5 10.4A5.5 5.5 0 0 1 6.5 12.4C6.5 9.3 9 6 12 2z"></path>
+                <path d="M8 20h8"></path>
+              </svg>
+              <span>Drain</span>
+            </button>
+            <button class="tool-button" data-action="filter" data-tooltip="Swap filter">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M8 5h8l2 3v8l-2 3H8l-2-3V8z"></path>
+                <path d="M9 9h6M9 12h6M9 15h6"></path>
+              </svg>
+              <span>Filter</span>
+            </button>
+            <button class="tool-button" data-action="fill" data-tooltip="Hold to fill">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M4 5h12l4 4-4 4H9v6H4z"></path>
+                <path d="M16 13c2 2 3 3.6 3 5a3 3 0 0 1-6 0c0-1.4 1-3 3-5z"></path>
+              </svg>
+              <span>Fill</span>
+            </button>
+            <button class="tool-button" data-action="check" data-tooltip="Quality check">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg>
+              <span>Check</span>
+            </button>
+            <button class="tool-button wide" data-action="clean" data-tooltip="Clear a spill">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5 19c4-1 8-1 12 0"></path>
+                <path d="M7 16 17 6"></path>
+                <path d="M14 3h7v7"></path>
+                <path d="M4 10h4M3 7h2M19 15h2"></path>
+              </svg>
+              <span>Clean spill</span>
+            </button>
+          </div>
+
+          <div class="upgrade-drawer" id="upgradeDrawer" hidden>
+            <div class="section-title">
+              <span>Upgrade unlocked</span>
+              <strong id="upgradeMilestone">5 cars</strong>
+            </div>
+            <div class="upgrade-options" id="upgradeOptions"></div>
+          </div>
+
+          <div class="status-panel">
+            <div class="section-title">
+              <span>Bay status</span>
+              <strong id="selectedBayLabel">Bay 1</strong>
+            </div>
+            <div class="bay-readout" id="bayReadout">Waiting for the first car.</div>
+          </div>
+
+          <div class="log-panel">
+            <div class="section-title">
+              <span>Shop radio</span>
+              <strong id="multiplierLabel">1.00x</strong>
+            </div>
+            <ol id="eventLog" class="event-log"></ol>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script src="src/game.js" defer></script>
+  </body>
+</html>

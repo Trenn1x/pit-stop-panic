@@ -1,0 +1,10 @@
+{
+  "name": "pit-stop-panic",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A frantic oil-change browser game.",
+  "scripts": {
+    "check": "node --check src/game.js",
+    "start": "python3 -m http.server 4173"
+  }
+}
